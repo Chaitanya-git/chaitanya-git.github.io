@@ -13,6 +13,17 @@ import { experience } from '../data/experience';
         <span class="title">{role.title}</span>
         <span class="org mono">{role.org}</span>
         <p>{role.detail}</p>
+        {role.links && role.links.length > 0 && (
+          <ul class="links mono">
+            {role.links.map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label} &#8599;
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   ))}
@@ -70,6 +81,24 @@ import { experience } from '../data/experience';
     font-size: 0.85rem;
     color: var(--muted);
     line-height: 1.5;
+  }
+  .links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 0.6rem 0 0;
+    padding: 0.55rem 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--blueprint);
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--signal);
   }
   @media (max-width: 620px) {
     .row {
