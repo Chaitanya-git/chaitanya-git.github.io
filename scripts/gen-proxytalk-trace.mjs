@@ -55,7 +55,7 @@ for (let y = 0; y <= H; y += 50) {
 const mono = `font-family="ui-monospace, 'IBM Plex Mono', Menlo, monospace"`;
 
 // header
-parts.push(`<text x="34" y="52" ${mono} font-size="22" letter-spacing="3" fill="${INK}">AI-PROXYTALK</text>`);
+parts.push(`<text x="34" y="52" ${mono} font-size="22" letter-spacing="3" fill="${INK}">PROXYTALK</text>`);
 parts.push(`<text x="34" y="80" ${mono} font-size="17" letter-spacing="2.5" fill="${MUTED}">CONVERSATION TRACE / TURN-TAKING</text>`);
 parts.push(`<rect x="${W - 168}" y="32" width="134" height="26" fill="none" stroke="${MUTED}" stroke-width="1"/>`);
 parts.push(`<text x="${W - 154}" y="50" ${mono} font-size="15" letter-spacing="2.5" fill="${MUTED}">SCHEMATIC</text>`);

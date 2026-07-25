@@ -5,26 +5,32 @@ import { projects } from '../data/projects';
 import { columnsFor } from '../lib/grid';
 
 const sections = ['Featured builds', 'Software & tools', 'Hardware'] as const;
-const grouped = sections.map((section) => ({
-  section,
-  items: projects.filter((p) => p.section === section),
-}));
+// Featured builds run 2-up deliberately, so the lead projects get real size.
+// The rest fall back to a column count that leaves no orphan on the last row.
+const grouped = sections.map((section) => {
+  const items = projects.filter((p) => p.section === section);
+  return {
+    section,
+    items,
+    cols: section === 'Featured builds' ? 2 : columnsFor(items.length),
+  };
+});
 ---
 
-<BaseLayout title="Projects" sheet="02" wide description="Robots, medical imaging hardware, and software Chaitanya has built.">
+<BaseLayout title="Projects" wide description="Robots, medical imaging hardware, and software Chaitanya has built.">
   <header class="intro">
-    <p class="eyebrow">Sheet 02 · Build log</p>
+    <p class="eyebrow">Build log</p>
     <h1>Projects</h1>
     <p class="lede">
       A running record of things built, from a competition UGV down to a Raspberry Pi
-      clinometer. Each entry carries a part number the way a real build would.
+      clinometer.
     </p>
   </header>
 
-  {grouped.map(({ section, items }) => (
+  {grouped.map(({ section, items, cols }) => (
     <section class="group">
       <h2 class="mono">{section}</h2>
-      <div class="grid" style={`--cols: ${columnsFor(items.length)}`}>
+      <div class="grid" style={`--cols: ${cols}`}>
         {items.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>

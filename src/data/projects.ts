@@ -1,5 +1,4 @@
 export interface Project {
-  code: string;
   title: string;
   section: 'Featured builds' | 'Software & tools' | 'Hardware';
   summary: string;
@@ -10,7 +9,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    code: 'ROB-SOLO',
     title: 'Solo',
     section: 'Featured builds',
     summary:
@@ -29,7 +27,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    code: 'BIO-SAMIS',
     title: 'SAMIS',
     section: 'Featured builds',
     summary:
@@ -52,7 +49,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    code: 'ARV-MAGNIWEAR',
     title: 'Magniwear',
     section: 'Featured builds',
     summary:
@@ -61,7 +57,6 @@ export const projects: Project[] = [
     imageAlt: 'Magniwear AR/VR microscope headset',
   },
   {
-    code: 'AI-PROXYTALK',
     title: 'ProxyTalk',
     section: 'Featured builds',
     summary:
@@ -77,7 +72,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    code: 'SW-INTELLIDETECT',
     title: 'IntelliDetect',
     section: 'Software & tools',
     summary:
@@ -87,15 +81,16 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/Intellidetect' }],
   },
   {
-    code: 'SW-CLONELAB',
     title: 'CloneLab',
     section: 'Software & tools',
     summary:
       'A CLI tool that clones and pulls updates for every repo in a GitLab group at once, since GitLab has no native way to do that.',
+    image: '/images/projects/clonelab-trace.svg',
+    imageAlt:
+      'Illustrative group tree: nested GitLab groups expanded to repositories, each marked cloned, pulled or skipped, with a run summary',
     links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/CloneLab' }],
   },
   {
-    code: 'SW-OBJTRACKER',
     title: 'ObjectTracker',
     section: 'Software & tools',
     summary:
@@ -105,7 +100,6 @@ export const projects: Project[] = [
       'Illustrative tracking figure: noisy measurements, Kalman-filtered tracks with covariance gates, and one track coasting through an occlusion',
   },
   {
-    code: 'SW-DOCSUMM',
     title: 'DocumentSummarizer',
     section: 'Software & tools',
     summary:
@@ -116,22 +110,25 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/DocumentSummarizer' }],
   },
   {
-    code: 'SW-TORRID',
     title: 'Torrid',
     section: 'Software & tools',
     summary:
       "Heatwave prediction and notification: tracks weather data to predict onset, and can detect an adverse response in the user's body via a wearable and call for help automatically.",
+    image: '/images/projects/torrid-trace.svg',
+    imageAlt:
+      'Illustrative forecast figure: ambient temperature crossing a heatwave threshold, with a wearable heart-rate lane showing an adverse response and an alert dispatch',
     links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/torrid-app' }],
   },
   {
-    code: 'SW-DENTALAPP',
     title: 'Dental Assessment App',
     section: 'Software & tools',
     summary:
       'An iOS app to digitize treatment history, appointments, and department visits for a local dental hospital, built as a final project for an iOS course.',
+    image: '/images/projects/dentalapp-trace.svg',
+    imageAlt:
+      'Illustrative patient-flow figure: anonymous patients moving through hospital department lanes over time, with the paper forms the app replaces listed underneath',
   },
   {
-    code: 'HW-BREATHESAFE',
     title: 'BreatheSafe',
     section: 'Hardware',
     summary:
@@ -140,7 +137,6 @@ export const projects: Project[] = [
     imageAlt: 'BreatheSafe indoor air quality monitor',
   },
   {
-    code: 'HW-ROBALDO',
     title: 'Robaldo 2016 bot',
     section: 'Hardware',
     summary:
@@ -149,7 +145,6 @@ export const projects: Project[] = [
     imageAlt: 'Robaldo soccer-playing robot',
   },
   {
-    code: 'HW-CLINOMETER',
     title: 'Digital Clinometer',
     section: 'Hardware',
     summary:

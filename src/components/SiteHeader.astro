@@ -1,8 +1,4 @@
 ---
-interface Props {
-  sheet: string;
-}
-const { sheet } = Astro.props;
 const nav = [
   { href: '/', label: 'HOME' },
   { href: '/projects/', label: 'PROJECTS' },
@@ -30,11 +26,6 @@ const path = Astro.url.pathname;
     <button id="theme-toggle" class="theme-toggle mono" type="button" aria-label="Toggle color scheme">
       <span id="theme-toggle-label">MODE</span>
     </button>
-  </div>
-  <div class="wrap strip mono">
-    <span>SHEET {sheet}</span>
-    <span class="dim">·</span>
-    <span>PERSONAL ENGINEERING LOG</span>
   </div>
 </header>
 
@@ -107,23 +98,9 @@ const path = Astro.url.pathname;
     color: var(--ink);
     border-color: var(--muted);
   }
-  .strip {
-    display: flex;
-    gap: 0.5rem;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    padding-bottom: 0.6rem;
-  }
-  .dim {
-    opacity: 0.5;
-  }
   @media (max-width: 560px) {
     nav {
       gap: 0.9rem;
-    }
-    .strip span:last-child {
-      display: none;
     }
   }
 </style>

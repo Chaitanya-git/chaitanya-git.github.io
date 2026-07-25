@@ -19,9 +19,19 @@ const { award } = Astro.props;
     </div>
   )}
   <div class="body">
-    <div class="code mono">{award.code}</div>
     <h3>{award.title}</h3>
     <p>{award.detail}</p>
+    {award.links && award.links.length > 0 && (
+      <ul class="links mono">
+        {award.links.map((link) => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label} &#8599;
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </article>
 
@@ -53,11 +63,6 @@ const { award } = Astro.props;
     flex-direction: column;
     gap: 0.4rem;
   }
-  .code {
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    color: var(--signal);
-  }
   h3 {
     margin: 0;
     font-size: 1.05rem;
@@ -68,5 +73,23 @@ const { award } = Astro.props;
     font-size: 0.88rem;
     line-height: 1.55;
     color: var(--muted);
+  }
+  .links {
+    list-style: none;
+    margin: 0.3rem 0 0;
+    padding: 0.6rem 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--blueprint);
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--signal);
   }
 </style>

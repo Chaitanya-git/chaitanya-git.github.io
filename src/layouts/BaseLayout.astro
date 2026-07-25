@@ -6,13 +6,11 @@ import TitleBlockFooter from '../components/TitleBlockFooter.astro';
 interface Props {
   title: string;
   description?: string;
-  sheet?: string;
   wide?: boolean;
 }
 const {
   title,
   description = "Chaitanya's personal site — projects, writing, and field notes.",
-  sheet = '01',
   wide = false,
 } = Astro.props;
 ---
@@ -31,7 +29,7 @@ const {
     </script>
   </head>
   <body>
-    <SiteHeader sheet={sheet} />
+    <SiteHeader />
     <main class:list={[wide ? 'wrap-wide' : 'wrap', 'main']}>
       <slot />
     </main>
