@@ -100,6 +100,9 @@ export const projects: Project[] = [
     section: 'Software & tools',
     summary:
       'A Kalman-filter based tracking module for pre-segmented objects in video, handling objects moving in and out of frame and tolerating positional noise.',
+    image: '/images/projects/objecttracker-trace.svg',
+    imageAlt:
+      'Illustrative tracking figure: noisy measurements, Kalman-filtered tracks with covariance gates, and one track coasting through an occlusion',
   },
   {
     code: 'SW-DOCSUMM',
@@ -107,6 +110,9 @@ export const projects: Project[] = [
     section: 'Software & tools',
     summary:
       'A reusable Python library for unsupervised topic modelling (LDA) combined with extractive summarisation.',
+    image: '/images/projects/docsummarizer-trace.svg',
+    imageAlt:
+      'Illustrative topic-modelling figure: per-topic term weight bars beside a document of sentence blocks shaded by dominant topic, five selected as the summary',
     links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/DocumentSummarizer' }],
   },
   {
