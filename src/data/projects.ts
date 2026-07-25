@@ -66,6 +66,9 @@ export const projects: Project[] = [
     section: 'Featured builds',
     summary:
       'A real-time voice-agent platform: a streaming ASR → LLM → TTS pipeline over SIP/WebSocket with VAD, turn-taking, and barge-in, built on the OpenAI APIs. Sub-1,000ms p95 end-to-end latency.',
+    image: '/images/projects/proxytalk-trace.svg',
+    imageAlt:
+      'Illustrative conversation trace: user and agent speech envelopes, a barge-in where the agent yields, and an ASR/LLM/TTS latency budget',
     links: [
       {
         label: 'GitHub: proxytalk_service',
