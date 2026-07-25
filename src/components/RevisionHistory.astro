@@ -6,7 +6,6 @@ import { experience } from '../data/experience';
   {experience.map((role) => (
     <div class="row">
       <div class="meta mono">
-        <span class="rev">REV {role.rev}</span>
         <span class="range">{role.range}</span>
       </div>
       <div class="desc">
@@ -49,14 +48,9 @@ import { experience } from '../data/experience';
     flex-direction: column;
     gap: 0.3rem;
   }
-  .rev {
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    color: var(--signal);
-    font-weight: 600;
-  }
   .range {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
     color: var(--muted);
   }
   .desc {

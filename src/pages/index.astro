@@ -42,9 +42,6 @@ function stamp(d: Date) {
         <a href="/blog/" class="btn">Read the log</a>
       </div>
     </div>
-    <figure class="portrait">
-      <img src="/images/site/PassportSizePhoto.jpg" alt="Portrait of Chaitanya" />
-    </figure>
   </section>
 
   <section class="section">
@@ -102,17 +99,14 @@ function stamp(d: Date) {
 
 <style>
   .hero {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 3rem;
-    align-items: start;
-    padding: 1.5rem 0 3.5rem;
+    padding: 2rem 0 3.5rem;
     border-bottom: 1px solid var(--border);
   }
   h1 {
-    font-size: 2.75rem;
-    margin: 0.35rem 0 0.4rem;
-    line-height: 1;
+    font-size: clamp(2.75rem, 6vw, 4rem);
+    margin: 0 0 0.5rem;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
   }
   .role {
     font-size: 0.85rem;
@@ -169,21 +163,6 @@ function stamp(d: Date) {
     background: var(--signal);
     border-color: var(--signal);
     color: var(--paper);
-  }
-  .portrait {
-    margin: 0;
-    width: 210px;
-  }
-  /* the source is a passport photo — keeping its own 4:5 proportion and going
-     fully monochrome reads far less like an ID badge than a square crop with a
-     partial desaturation */
-  .portrait img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 22%;
-    border: 1px solid var(--border);
-    filter: grayscale(1) contrast(1.04);
   }
   .section {
     padding: 3rem 0;
@@ -264,13 +243,5 @@ function stamp(d: Date) {
     padding: 1rem 0.25rem;
     color: var(--muted);
     font-family: var(--font-sans);
-  }
-  @media (max-width: 700px) {
-    .hero {
-      grid-template-columns: 1fr;
-    }
-    .portrait {
-      width: 130px;
-    }
   }
 </style>

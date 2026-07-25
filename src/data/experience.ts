@@ -1,5 +1,4 @@
 export interface Role {
-  rev: string;
   range: string;
   org: string;
   title: string;
@@ -9,7 +8,6 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    rev: 'D',
     range: '2021 — present',
     org: 'Microsoft',
     title: 'Software Engineer II, AI Platform & Distributed Systems',
@@ -31,7 +29,6 @@ export const experience: Role[] = [
     ],
   },
   {
-    rev: 'C',
     range: '2020 — 2021',
     org: 'Crescer AI',
     title: 'AI Engineer',
@@ -40,7 +37,6 @@ export const experience: Role[] = [
     links: [{ label: 'crescer.ai', url: 'https://www.crescer.ai/' }],
   },
   {
-    rev: 'B',
     range: '2020 — 2021',
     org: 'Microsoft',
     title: 'Software Engineer Intern (×2)',
@@ -48,7 +44,6 @@ export const experience: Role[] = [
       'Client-side caching cut page load time by 73%; built the Planner → Project import flow.',
   },
   {
-    rev: 'A',
     range: '2018 — 2020',
     org: 'ACM Manipal Student Chapter',
     title: 'General Secretary',
