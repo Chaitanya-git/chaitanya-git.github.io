@@ -22,8 +22,8 @@ function stamp(d: Date) {
 <BaseLayout title={post.data.title} description={post.data.description}>
   <article>
     <header class="post-head">
-      <a href="/blog/" class="back mono">&larr; LOG BOOK</a>
-      <p class="date mono">LOG {stamp(post.data.date)}</p>
+      <a href="/blog/" class="back mono">&larr; ALL POSTS</a>
+      <p class="date mono">{stamp(post.data.date)}</p>
       <h1>{post.data.title}</h1>
       <p class="desc">{post.data.description}</p>
       {post.data.tags.length > 0 && (

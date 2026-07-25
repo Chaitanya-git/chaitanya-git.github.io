@@ -13,7 +13,7 @@ function stamp(d: Date) {
 
 <BaseLayout title="Blog" description="Field notes and technical write-ups from Chaitanya.">
   <header class="intro">
-    <p class="eyebrow">Log book</p>
+    <p class="eyebrow">Writing</p>
     <h1>Blog</h1>
     <p class="lede">Notes on papers, projects, and whatever else is on the bench.</p>
   </header>
@@ -22,7 +22,7 @@ function stamp(d: Date) {
     {posts.map((post) => (
       <li>
         <a href={`/blog/${post.id}/`} class="entry">
-          <span class="date mono">LOG {stamp(post.data.date)}</span>
+          <span class="date mono">{stamp(post.data.date)}</span>
           <span class="title">{post.data.title}</span>
           <span class="desc">{post.data.description}</span>
           {post.data.tags.length > 0 && (
