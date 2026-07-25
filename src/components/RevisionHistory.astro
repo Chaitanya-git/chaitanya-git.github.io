@@ -1,0 +1,84 @@
+---
+import { experience } from '../data/experience';
+---
+
+<div class="revtable">
+  {experience.map((role) => (
+    <div class="row">
+      <div class="meta mono">
+        <span class="rev">REV {role.rev}</span>
+        <span class="range">{role.range}</span>
+      </div>
+      <div class="desc">
+        <span class="title">{role.title}</span>
+        <span class="org mono">{role.org}</span>
+        <p>{role.detail}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .revtable {
+    border: 1px solid var(--border);
+    background: var(--paper-raised);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1rem;
+    padding: 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .row:last-child {
+    border-bottom: none;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .rev {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+    font-weight: 600;
+  }
+  .range {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .desc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .org {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--blueprint);
+  }
+  .desc p {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  @media (max-width: 620px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .meta {
+      flex-direction: row;
+      gap: 0.75rem;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ export interface Project {
   summary: string;
   image?: string;
   imageAlt?: string;
+  links?: { label: string; url: string }[];
 }
 
 export const projects: Project[] = [
@@ -16,6 +17,16 @@ export const projects: Project[] = [
       'An autonomous unmanned ground vehicle built with Project Manas for the Intelligent Ground Vehicle Competition (IGVC) at Oakland University. Helped win IGVC 2019 and several other awards.',
     image: '/images/projects/solo.jpg',
     imageAlt: 'Solo, an autonomous ground vehicle, navigating an obstacle course',
+    links: [
+      {
+        label: 'Instagram: reel',
+        url: 'https://www.instagram.com/reel/CXCAxF9hKak/?igsh=MW1paDU5MGh4NWV2Mg==',
+      },
+      {
+        label: 'Instagram: post',
+        url: 'https://www.instagram.com/p/B00gfpIBI9B/?igsh=MXEwaXo1MDVlZ3Nsag==c',
+      },
+    ],
   },
   {
     code: 'BIO-SAMIS',
@@ -25,6 +36,20 @@ export const projects: Project[] = [
       'A smartphone-based vein-imaging system that uses visible-spectrum image processing to visualize subcutaneous veins without IR hardware, aimed at making IV access easier for nurses. Won Second Place Grand Award in Biomedical Engineering at Intel ISEF 2017 and the Grand Award at IRIS 2016.',
     image: '/images/projects/samis_real_time.gif',
     imageAlt: 'Real-time vein visualization output from SAMIS',
+    links: [
+      {
+        label: 'Intel: feature story',
+        url: 'https://www.intel.com/content/www/us/en/corporate-responsibility/impact/smartphone-aided-vein-imaging.html',
+      },
+      {
+        label: 'IRIS National (X)',
+        url: 'https://x.com/IRISNational/status/873073786504986625?s=20',
+      },
+      {
+        label: 'The Hindu: coverage',
+        url: 'https://www.thehindu.com/news/national/karnataka/little-rock-students-win-second-place-at-isef-in-los-angeles/article19033471.ece',
+      },
+    ],
   },
   {
     code: 'ARV-MAGNIWEAR',
@@ -36,6 +61,19 @@ export const projects: Project[] = [
     imageAlt: 'Magniwear AR/VR microscope headset',
   },
   {
+    code: 'AI-PROXYTALK',
+    title: 'ProxyTalk',
+    section: 'Featured builds',
+    summary:
+      'A real-time voice-agent platform: a streaming ASR → LLM → TTS pipeline over SIP/WebSocket with VAD, turn-taking, and barge-in, built on the OpenAI APIs. Sub-1,000ms p95 end-to-end latency.',
+    links: [
+      {
+        label: 'GitHub: proxytalk_service',
+        url: 'https://github.com/Chaitanya-git/proxytalk_service',
+      },
+    ],
+  },
+  {
     code: 'SW-INTELLIDETECT',
     title: 'IntelliDetect',
     section: 'Software & tools',
@@ -43,6 +81,7 @@ export const projects: Project[] = [
       'A Qt/C++ GUI and neural-network library for training and deploying networks from a config file, with training statistics, visualizations, and inference built in.',
     image: '/images/projects/intellidetect.jpg',
     imageAlt: 'IntelliDetect GUI showing training statistics',
+    links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/Intellidetect' }],
   },
   {
     code: 'SW-CLONELAB',
@@ -50,6 +89,7 @@ export const projects: Project[] = [
     section: 'Software & tools',
     summary:
       'A CLI tool that clones and pulls updates for every repo in a GitLab group at once, since GitLab has no native way to do that.',
+    links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/CloneLab' }],
   },
   {
     code: 'SW-OBJTRACKER',
@@ -59,11 +99,20 @@ export const projects: Project[] = [
       'A Kalman-filter based tracking module for pre-segmented objects in video, handling objects moving in and out of frame and tolerating positional noise.',
   },
   {
+    code: 'SW-DOCSUMM',
+    title: 'DocumentSummarizer',
+    section: 'Software & tools',
+    summary:
+      'A reusable Python library for unsupervised topic modelling (LDA) combined with extractive summarisation.',
+    links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/DocumentSummarizer' }],
+  },
+  {
     code: 'SW-TORRID',
     title: 'Torrid',
     section: 'Software & tools',
     summary:
       "Heatwave prediction and notification: tracks weather data to predict onset, and can detect an adverse response in the user's body via a wearable and call for help automatically.",
+    links: [{ label: 'GitHub repo', url: 'https://github.com/Chaitanya-git/torrid-app' }],
   },
   {
     code: 'SW-DENTALAPP',

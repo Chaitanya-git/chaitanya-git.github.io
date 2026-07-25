@@ -8,15 +8,30 @@ const { project } = Astro.props;
 ---
 
 <article class="card">
-  {project.image && (
+  {project.image ? (
     <div class="thumb">
       <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
+    </div>
+  ) : (
+    <div class="thumb placeholder" aria-hidden="true">
+      <span class="mono">NO VISUAL ON FILE</span>
     </div>
   )}
   <div class="body">
     <div class="code mono">{project.code}</div>
     <h3>{project.title}</h3>
     <p>{project.summary}</p>
+    {project.links && project.links.length > 0 && (
+      <ul class="links mono">
+        {project.links.map((link) => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label} &#8599;
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </article>
 
@@ -40,6 +55,27 @@ const { project } = Astro.props;
     object-fit: cover;
     display: block;
   }
+  .thumb.placeholder {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0.6rem;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--border),
+      var(--border) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+  }
+  .thumb.placeholder span {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    background: var(--paper);
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--border);
+  }
   .body {
     padding: 1.1rem 1.15rem 1.3rem;
     display: flex;
@@ -61,5 +97,23 @@ const { project } = Astro.props;
     font-size: 0.88rem;
     line-height: 1.55;
     color: var(--muted);
+  }
+  .links {
+    list-style: none;
+    margin: 0.3rem 0 0;
+    padding: 0.6rem 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: var(--blueprint);
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--signal);
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import RevisionHistory from '../components/RevisionHistory.astro';
 import { projects } from '../data/projects';
 import { getCollection } from 'astro:content';
 
@@ -9,7 +10,7 @@ const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 ).slice(0, 3);
 
-const interests = ['Computer vision', 'NLP', 'Deep learning', 'Robotics', 'Frugal innovation'];
+const interests = ['Agentic AI', 'Multi-agent orchestration', 'LLM evals', 'Distributed systems', 'Robotics'];
 
 function stamp(d: Date) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
@@ -21,12 +22,14 @@ function stamp(d: Date) {
     <div class="hero-text">
       <p class="eyebrow">Sheet 01 · Subject</p>
       <h1>Chaitanya</h1>
-      <p class="role mono">Geek / Tinkerer / Open-source enthusiast</p>
+      <p class="role mono">Software engineer building Agents, Evals and Harnesses @ Microsoft · Grand Award winner @ ISEF 2017</p>
       <p class="bio">
-        I build things at the intersection of hardware and software &mdash; autonomous
-        ground vehicles, medical-imaging systems, AR microscopes &mdash; and write up
-        what I learn along the way. Currently exploring computer vision, NLP, and
-        wherever robotics and deep learning meet.
+        I build agentic AI systems &mdash; currently shipping multi-agent orchestration
+        and eval frameworks for Microsoft 365. Before that, end-to-end ML at an
+        early-stage startup, across time-series forecasting, LiDAR segmentation, and
+        computer vision. My core expertise spans LLM orchestration, RAG, prompting &amp;
+        evaluation, and distributed systems &mdash; data pipelines, event processing,
+        observability.
       </p>
       <ul class="interests mono">
         {interests.map((i) => <li>{i}</li>)}
@@ -40,6 +43,13 @@ function stamp(d: Date) {
       <img src="/images/site/PassportSizePhoto.jpg" alt="Portrait of Chaitanya" />
       <figcaption class="mono">FIG. 1 &mdash; SUBJECT</figcaption>
     </figure>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="mono">Revision history</h2>
+    </div>
+    <RevisionHistory />
   </section>
 
   <section class="section">
