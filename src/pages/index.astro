@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import RevisionHistory from '../components/RevisionHistory.astro';
+import AwardCard from '../components/AwardCard.astro';
+import PublicationList from '../components/PublicationList.astro';
 import { projects } from '../data/projects';
+import { awards } from '../data/awards';
 import { getCollection } from 'astro:content';
 
 const featured = projects.filter((p) => p.section === 'Featured builds');
@@ -60,6 +63,23 @@ function stamp(d: Date) {
     <div class="grid">
       {featured.map((project) => <ProjectCard project={project} />)}
     </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="mono">Awards &amp; achievements</h2>
+    </div>
+    <div class="grid">
+      {awards.map((award) => <AwardCard award={award} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="mono">Publications</h2>
+      <a href="https://scholar.google.com/citations?hl=en&user=c9G0LbEAAAAJ" class="see-all mono" target="_blank" rel="noopener noreferrer">GOOGLE SCHOLAR &rarr;</a>
+    </div>
+    <PublicationList />
   </section>
 
   <section class="section">
