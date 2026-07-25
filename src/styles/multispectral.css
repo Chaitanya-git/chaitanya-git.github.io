@@ -1,0 +1,59 @@
+/*
+ * Multispectral skin — an alternate token set applied via <html data-skin="multispectral">.
+ * Overrides only custom properties, so every existing component inherits it unchanged.
+ *
+ * Selector is html:root[data-skin] rather than :root[data-skin] so it outranks the
+ * light/dark rules in global.css, which are also (0,2,0). This direction commits to a
+ * single dark look, so the theme toggle is intentionally inert here.
+ */
+@import '@fontsource/archivo/400.css';
+@import '@fontsource/archivo/500.css';
+@import '@fontsource/archivo/600.css';
+@import '@fontsource/archivo/700.css';
+
+html:root[data-skin='multispectral'] {
+  --paper: #0e1230;
+  --paper-raised: #161b41;
+  --ink: #eaf0ff;
+  --muted: #8c9bc8;
+
+  /* channels */
+  --blueprint: #2fbfd8; /* channel B — cyan */
+  --signal: #e0409a; /* channel A — magenta */
+  --band-c: #ff4d2e; /* channel C — hot red, used sparingly */
+
+  --border: rgba(140, 155, 200, 0.22);
+  --shadow: rgba(0, 0, 0, 0.5);
+
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-serif: 'Archivo', system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+/* Ground: faint scan bands instead of graph paper, plus two channel glows. */
+html:root[data-skin='multispectral'] body {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(140, 155, 200, 0.045) 0 1px,
+      transparent 1px 4px
+    ),
+    radial-gradient(1100px 520px at 16% -12%, rgba(224, 64, 154, 0.18), transparent 70%),
+    radial-gradient(900px 460px at 88% 2%, rgba(47, 191, 216, 0.14), transparent 70%);
+  background-size: auto;
+  background-position: 0 0;
+  background-attachment: fixed;
+}
+
+html:root[data-skin='multispectral'] h1,
+html:root[data-skin='multispectral'] h2,
+html:root[data-skin='multispectral'] h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Section rules read as channel separations. */
+html:root[data-skin='multispectral'] .section {
+  border-bottom-color: var(--border);
+}

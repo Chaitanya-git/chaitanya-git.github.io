@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/multispectral.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import TitleBlockFooter from '../components/TitleBlockFooter.astro';
 
@@ -8,17 +9,20 @@ interface Props {
   description?: string;
   sheet?: string;
   wide?: boolean;
+  /** Alternate token set, e.g. "multispectral". Omit for the default skin. */
+  skin?: string;
 }
 const {
   title,
   description = "Chaitanya's personal site — projects, writing, and field notes.",
   sheet = '01',
   wide = false,
+  skin,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin={skin}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

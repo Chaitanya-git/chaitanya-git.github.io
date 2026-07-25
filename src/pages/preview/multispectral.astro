@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChannelReveal from '../../components/ChannelReveal.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import RevisionHistory from '../../components/RevisionHistory.astro';
+import AwardCard from '../../components/AwardCard.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { projects } from '../../data/projects';
+import { awards } from '../../data/awards';
+import { columnsFor } from '../../lib/grid';
+
+const featured = projects.filter((p) => p.section === 'Featured builds');
+const channels = ['Agentic AI', 'Multi-agent orchestration', 'LLM evals', 'Distributed systems', 'Robotics'];
+---
+
+<BaseLayout title="Multispectral (preview)" sheet="01" wide skin="multispectral">
+  <p class="proto mono">
+    PROTOTYPE — multispectral skin. The live site is unchanged at <a href="/">/</a>.
+  </p>
+
+  <section class="hero">
+    <p class="eyebrow">Channel 01 · Subject</p>
+    <h1>Chaitanya</h1>
+    <p class="thesis">Extracting signal that isn&rsquo;t obvious.</p>
+
+    <ChannelReveal
+      visible="/images/site/reveal-visible.jpg"
+      falsecolour="/images/site/reveal-falsecolour.jpg"
+      caption="FIG. 1 — Solo (IGVC 2019). Drag to cross-fade. Right half is a false-colour luminance mapping of the same frame, not sensor data."
+    />
+
+    <div class="under">
+      <p class="bio">
+        I build agentic AI systems &mdash; currently shipping multi-agent orchestration
+        and eval frameworks for Microsoft 365. Before that, end-to-end ML at an
+        early-stage startup, across time-series forecasting, LiDAR segmentation, and
+        computer vision.
+      </p>
+      <div class="side">
+        <ul class="channels mono">
+          {channels.map((c) => <li>{c}</li>)}
+        </ul>
+        <div class="cta">
+          <a href="/projects/" class="btn primary">View projects</a>
+          <a href="/blog/" class="btn">Read the log</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="mono">Revision history</h2></div>
+    <RevisionHistory />
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="mono">Featured builds</h2></div>
+    <div class="grid" style={`--cols: ${columnsFor(featured.length)}`}>
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="mono">Awards &amp; achievements</h2></div>
+    <div class="grid" style={`--cols: ${columnsFor(awards.length)}`}>
+      {awards.map((award) => <AwardCard award={award} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2 class="mono">Publications</h2></div>
+    <PublicationList />
+  </section>
+</BaseLayout>
+
+<style>
+  .proto {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    padding: 0.5rem 0.75rem;
+    margin: 0 0 2rem;
+  }
+  .proto a {
+    color: var(--blueprint);
+  }
+  .hero {
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 4.25rem);
+    margin: 0.3rem 0 0.2rem;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .thesis {
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    font-weight: 500;
+    color: var(--signal);
+    margin: 0 0 1.75rem;
+    letter-spacing: -0.01em;
+  }
+  .under {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    align-items: start;
+  }
+  .bio {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0;
+  }
+  .channels {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0 0 1.5rem;
+  }
+  .channels li {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--blueprint);
+    border: 1px solid var(--border);
+    padding: 0.22rem 0.55rem;
+  }
+  .cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .btn:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+  }
+  .btn.primary {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: #0e1230;
+  }
+  .btn.primary:hover {
+    background: var(--blueprint);
+    border-color: var(--blueprint);
+    color: #0e1230;
+  }
+  .section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child {
+    border-bottom: none;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+  }
+  .section-head h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    gap: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .under {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
