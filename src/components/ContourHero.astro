@@ -1,0 +1,95 @@
+---
+interface Props {
+  contour: string;
+  photo: string;
+  caption: string;
+}
+const { contour, photo, caption } = Astro.props;
+---
+
+<figure class="survey">
+  <div class="plot">
+    <img class="photo" src={photo} alt="" aria-hidden="true" />
+    <img class="lines" src={contour} alt="Contour rendering of Solo, the autonomous ground vehicle" />
+    <span class="corner tl mono">N</span>
+    <span class="corner tr mono">10 LEVELS</span>
+    <span class="corner bl mono">SRC / SOLO.JPG</span>
+    <span class="corner br mono">Δ LUMINANCE</span>
+  </div>
+  <figcaption class="mono">{caption}</figcaption>
+</figure>
+
+<style>
+  .survey {
+    margin: 0;
+  }
+  .plot {
+    position: relative;
+    aspect-ratio: 1000 / 562;
+    border: 1px solid var(--border);
+    background: var(--paper-raised);
+    overflow: hidden;
+  }
+  .photo,
+  .lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* the source photo sits underneath, almost fully suppressed — it surfaces
+     only on hover/focus, so the contours are what you read first */
+  .photo {
+    opacity: 0;
+    filter: grayscale(1) contrast(0.85);
+    transition: opacity 0.45s ease;
+  }
+  .lines {
+    mix-blend-mode: multiply;
+  }
+  .plot:hover .photo,
+  .plot:focus-within .photo {
+    opacity: 0.42;
+  }
+  .corner {
+    position: absolute;
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    background: var(--paper);
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--border);
+  }
+  .tl {
+    top: 0.6rem;
+    left: 0.6rem;
+  }
+  .tr {
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+  .bl {
+    bottom: 0.6rem;
+    left: 0.6rem;
+  }
+  .br {
+    bottom: 0.6rem;
+    right: 0.6rem;
+    color: var(--signal);
+    border-color: var(--signal);
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo {
+      transition: none;
+    }
+  }
+</style>

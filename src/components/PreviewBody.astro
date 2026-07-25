@@ -1,0 +1,76 @@
+---
+/* Shared lower half for the skin previews, so each preview page only has to
+   express its own hero. */
+import ProjectCard from './ProjectCard.astro';
+import RevisionHistory from './RevisionHistory.astro';
+import AwardCard from './AwardCard.astro';
+import PublicationList from './PublicationList.astro';
+import { projects } from '../data/projects';
+import { awards } from '../data/awards';
+import { columnsFor } from '../lib/grid';
+
+const featured = projects.filter((p) => p.section === 'Featured builds');
+---
+
+<section class="section">
+  <div class="section-head"><h2 class="mono">Revision history</h2></div>
+  <RevisionHistory />
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 class="mono">Featured builds</h2></div>
+  <div class="grid" style={`--cols: ${columnsFor(featured.length)}`}>
+    {featured.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 class="mono">Awards &amp; achievements</h2></div>
+  <div class="grid" style={`--cols: ${columnsFor(awards.length)}`}>
+    {awards.map((award) => <AwardCard award={award} />)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 class="mono">Publications</h2></div>
+  <PublicationList />
+</section>
+
+<style>
+  .section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child {
+    border-bottom: none;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+  }
+  .section-head h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    gap: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

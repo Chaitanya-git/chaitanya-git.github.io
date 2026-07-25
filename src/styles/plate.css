@@ -1,0 +1,37 @@
+/*
+ * Plate skin — two-colour print separation direction.
+ * Token-only override applied via <html data-skin="plate">.
+ *
+ * Two spot inks, used the way a real two-colour job would: blue carries
+ * structure and links, red is reserved for the one thing that must be read.
+ */
+@import '@fontsource/archivo/500.css';
+@import '@fontsource/archivo/700.css';
+
+html:root[data-skin='plate'] {
+  --paper: #f2f0eb;
+  --paper-raised: #fbfaf7;
+  --ink: #101010;
+  --muted: #6b6b6b;
+  --blueprint: #1a4fa0; /* spot 1 */
+  --signal: #c8102e; /* spot 2 */
+  --border: rgba(16, 16, 16, 0.2);
+  --shadow: rgba(16, 16, 16, 0.1);
+
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+
+  color-scheme: light;
+}
+
+/* Bare paper — no ruling. The structure comes from marks, not a grid. */
+html:root[data-skin='plate'] body {
+  background-color: var(--paper);
+  background-image: none;
+}
+
+html:root[data-skin='plate'] h1,
+html:root[data-skin='plate'] h2,
+html:root[data-skin='plate'] h3 {
+  letter-spacing: -0.03em;
+}
