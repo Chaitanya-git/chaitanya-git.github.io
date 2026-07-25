@@ -6,6 +6,7 @@ import AwardCard from '../components/AwardCard.astro';
 import PublicationList from '../components/PublicationList.astro';
 import { projects } from '../data/projects';
 import { awards } from '../data/awards';
+import { columnsFor } from '../lib/grid';
 import { getCollection } from 'astro:content';
 
 const featured = projects.filter((p) => p.section === 'Featured builds');
@@ -60,7 +61,7 @@ function stamp(d: Date) {
       <h2 class="mono">Featured builds</h2>
       <a href="/projects/" class="see-all mono">ALL PROJECTS &rarr;</a>
     </div>
-    <div class="grid">
+    <div class="grid" style={`--cols: ${columnsFor(featured.length)}`}>
       {featured.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
@@ -69,7 +70,7 @@ function stamp(d: Date) {
     <div class="section-head">
       <h2 class="mono">Awards &amp; achievements</h2>
     </div>
-    <div class="grid">
+    <div class="grid" style={`--cols: ${columnsFor(awards.length)}`}>
       {awards.map((award) => <AwardCard award={award} />)}
     </div>
   </section>
@@ -221,8 +222,18 @@ function stamp(d: Date) {
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
     gap: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
   }
   .log {
     list-style: none;

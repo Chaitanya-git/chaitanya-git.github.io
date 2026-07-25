@@ -2,8 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
+import { columnsFor } from '../lib/grid';
 
 const sections = ['Featured builds', 'Software & tools', 'Hardware'] as const;
+const grouped = sections.map((section) => ({
+  section,
+  items: projects.filter((p) => p.section === section),
+}));
 ---
 
 <BaseLayout title="Projects" sheet="02" wide description="Robots, medical imaging hardware, and software Chaitanya has built.">
@@ -16,13 +21,11 @@ const sections = ['Featured builds', 'Software & tools', 'Hardware'] as const;
     </p>
   </header>
 
-  {sections.map((section) => (
+  {grouped.map(({ section, items }) => (
     <section class="group">
       <h2 class="mono">{section}</h2>
-      <div class="grid">
-        {projects
-          .filter((p) => p.section === section)
-          .map((project) => <ProjectCard project={project} />)}
+      <div class="grid" style={`--cols: ${columnsFor(items.length)}`}>
+        {items.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>
   ))}
@@ -57,7 +60,17 @@ const sections = ['Featured builds', 'Software & tools', 'Hardware'] as const;
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
     gap: 1.1rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
