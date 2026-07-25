@@ -1,0 +1,65 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article class="card">
+  {project.image && (
+    <div class="thumb">
+      <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
+    </div>
+  )}
+  <div class="body">
+    <div class="code mono">{project.code}</div>
+    <h3>{project.title}</h3>
+    <p>{project.summary}</p>
+  </div>
+</article>
+
+<style>
+  .card {
+    border: 1px solid var(--border);
+    background: var(--paper-raised);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .thumb {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .body {
+    padding: 1.1rem 1.15rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .code {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--signal);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  p {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+</style>

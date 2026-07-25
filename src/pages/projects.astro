@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+
+const sections = ['Featured builds', 'Software & tools', 'Hardware'] as const;
+---
+
+<BaseLayout title="Projects" sheet="02" wide description="Robots, medical imaging hardware, and software Chaitanya has built.">
+  <header class="intro">
+    <p class="eyebrow">Sheet 02 · Build log</p>
+    <h1>Projects</h1>
+    <p class="lede">
+      A running record of things built, from a competition UGV down to a Raspberry Pi
+      clinometer. Each entry carries a part number the way a real build would.
+    </p>
+  </header>
+
+  {sections.map((section) => (
+    <section class="group">
+      <h2 class="mono">{section}</h2>
+      <div class="grid">
+        {projects
+          .filter((p) => p.section === section)
+          .map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+  }
+  h1 {
+    margin: 0.3rem 0 0.6rem;
+    font-size: 2rem;
+  }
+  .lede {
+    font-family: var(--font-sans);
+    color: var(--muted);
+    margin: 0;
+  }
+  .group {
+    margin-bottom: 3rem;
+  }
+  .group h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.1rem;
+  }
+</style>

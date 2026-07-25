@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not found" sheet="—">
+  <div class="notfound">
+    <p class="eyebrow">Sheet — · Void</p>
+    <h1 class="mono">404</h1>
+    <p class="msg">This drawing doesn't exist in the archive.</p>
+    <a href="/" class="btn mono">&larr; Back to sheet 01</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding: 4rem 0;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3rem;
+    color: var(--signal);
+    margin: 0.5rem 0;
+  }
+  .msg {
+    font-family: var(--font-sans);
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .btn {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .btn:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+  }
+</style>

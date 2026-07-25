@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import TitleBlockFooter from '../components/TitleBlockFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  sheet?: string;
+  wide?: boolean;
+}
+const {
+  title,
+  description = "Chaitanya's personal site — projects, writing, and field notes.",
+  sheet = '01',
+  wide = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="description" content={description} />
+    <title>{title} · Chaitanya</title>
+    <script is:inline>
+      const stored = localStorage.getItem('theme');
+      if (stored) document.documentElement.setAttribute('data-theme', stored);
+    </script>
+  </head>
+  <body>
+    <SiteHeader sheet={sheet} />
+    <main class:list={[wide ? 'wrap-wide' : 'wrap', 'main']}>
+      <slot />
+    </main>
+    <TitleBlockFooter />
+  </body>
+</html>
+
+<style>
+  .main {
+    padding-top: 2.75rem;
+    min-height: 60vh;
+  }
+</style>

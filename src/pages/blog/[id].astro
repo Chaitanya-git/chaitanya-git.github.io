@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+function stamp(d: Date) {
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} sheet="03">
+  <article>
+    <header class="post-head">
+      <a href="/blog/" class="back mono">&larr; LOG BOOK</a>
+      <p class="date mono">LOG {stamp(post.data.date)}</p>
+      <h1>{post.data.title}</h1>
+      <p class="desc">{post.data.description}</p>
+      {post.data.tags.length > 0 && (
+        <ul class="tags mono">
+          {post.data.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-head {
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.75rem;
+  }
+  .back {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--signal);
+  }
+  .date {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 1rem 0 0.4rem;
+  }
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+  .desc {
+    font-family: var(--font-sans);
+    color: var(--muted);
+    margin: 0;
+  }
+  .tags {
+    list-style: none;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+  .tags li {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--blueprint);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+  }
+  .prose :global(h2) {
+    margin-top: 2.5rem;
+    font-size: 1.35rem;
+  }
+  .prose :global(h3) {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+  }
+  .prose :global(img) {
+    border: 1px solid var(--border);
+    margin: 0.5rem 0;
+  }
+  .prose :global(figcaption),
+  .prose :global(em) {
+    color: var(--muted);
+  }
+  .prose :global(p) {
+    margin: 1.1rem 0;
+  }
+</style>

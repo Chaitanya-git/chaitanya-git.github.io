@@ -1,0 +1,144 @@
+---
+interface Props {
+  sheet: string;
+}
+const { sheet } = Astro.props;
+const nav = [
+  { href: '/', label: 'HOME' },
+  { href: '/projects/', label: 'PROJECTS' },
+  { href: '/blog/', label: 'BLOG' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" class="brand">
+      <span class="mark" aria-hidden="true">+</span>
+      CHAITANYA
+    </a>
+    <nav aria-label="Primary">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={['navlink', { active: path === item.href }]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <button id="theme-toggle" class="theme-toggle mono" type="button" aria-label="Toggle color scheme">
+      <span id="theme-toggle-label">MODE</span>
+    </button>
+  </div>
+  <div class="wrap strip mono">
+    <span>SHEET {sheet}</span>
+    <span class="dim">·</span>
+    <span>PERSONAL ENGINEERING LOG</span>
+  </div>
+</header>
+
+<style>
+  .header {
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.1rem;
+    padding-bottom: 0.9rem;
+    gap: 1rem;
+  }
+  .brand {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .brand:hover {
+    color: var(--ink);
+  }
+  .mark {
+    color: var(--signal);
+    font-weight: 700;
+  }
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .navlink {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+  }
+  .navlink:hover {
+    color: var(--ink);
+  }
+  .navlink.active {
+    color: var(--signal);
+    border-bottom-color: var(--signal);
+  }
+  .theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.55rem;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .theme-toggle:hover {
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+  .strip {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding-bottom: 0.6rem;
+  }
+  .dim {
+    opacity: 0.5;
+  }
+  @media (max-width: 560px) {
+    nav {
+      gap: 0.9rem;
+    }
+    .strip span:last-child {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const stored = localStorage.getItem('theme');
+  if (stored) root.setAttribute('data-theme', stored);
+
+  const btn = document.getElementById('theme-toggle');
+  btn?.addEventListener('click', () => {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const current = root.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>

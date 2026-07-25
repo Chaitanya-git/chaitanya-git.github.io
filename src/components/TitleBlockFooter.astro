@@ -1,0 +1,86 @@
+---
+const buildDate = new Date();
+const rev = `${buildDate.getFullYear()}.${String(buildDate.getMonth() + 1).padStart(2, '0')}`;
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="stamp">
+      <div class="cell name">
+        <span class="label">DRAWN BY</span>
+        <span class="value">Chaitanya</span>
+      </div>
+      <div class="cell">
+        <span class="label">DISCIPLINE</span>
+        <span class="value">CS / Robotics / CV</span>
+      </div>
+      <div class="cell">
+        <span class="label">REV</span>
+        <span class="value">{rev}</span>
+      </div>
+      <div class="cell links">
+        <span class="label">LINKS</span>
+        <span class="value">
+          <a href="https://github.com/Chaitanya-git" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/chaitanya21999" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://twitter.com/linuxgeek121" target="_blank" rel="noopener">X</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 4rem;
+    padding-bottom: 3rem;
+  }
+  .stamp {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    background: var(--paper-raised);
+  }
+  .cell {
+    padding: 0.75rem 1rem;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .cell:first-child {
+    border-left: none;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .value {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+  .links .value {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .links a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .links a:hover {
+    color: var(--signal);
+    border-color: var(--signal);
+  }
+  @media (max-width: 640px) {
+    .stamp {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .cell:nth-child(3) {
+      border-left: none;
+    }
+  }
+</style>

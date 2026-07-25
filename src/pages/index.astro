@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+import { getCollection } from 'astro:content';
+
+const featured = projects.filter((p) => p.section === 'Featured builds');
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+).slice(0, 3);
+
+const interests = ['Computer vision', 'NLP', 'Deep learning', 'Robotics', 'Frugal innovation'];
+
+function stamp(d: Date) {
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+---
+
+<BaseLayout title="Chaitanya" sheet="01" wide>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Sheet 01 · Subject</p>
+      <h1>Chaitanya</h1>
+      <p class="role mono">Geek / Tinkerer / Open-source enthusiast</p>
+      <p class="bio">
+        I build things at the intersection of hardware and software &mdash; autonomous
+        ground vehicles, medical-imaging systems, AR microscopes &mdash; and write up
+        what I learn along the way. Currently exploring computer vision, NLP, and
+        wherever robotics and deep learning meet.
+      </p>
+      <ul class="interests mono">
+        {interests.map((i) => <li>{i}</li>)}
+      </ul>
+      <div class="cta">
+        <a href="/projects/" class="btn primary">View projects</a>
+        <a href="/blog/" class="btn">Read the log</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="/images/site/PassportSizePhoto.jpg" alt="Portrait of Chaitanya" />
+      <figcaption class="mono">FIG. 1 &mdash; SUBJECT</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="mono">Featured builds</h2>
+      <a href="/projects/" class="see-all mono">ALL PROJECTS &rarr;</a>
+    </div>
+    <div class="grid">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="mono">Latest from the log</h2>
+      <a href="/blog/" class="see-all mono">ALL ENTRIES &rarr;</a>
+    </div>
+    <ol class="log">
+      {posts.map((post) => (
+        <li>
+          <a href={`/blog/${post.id}/`} class="entry">
+            <span class="date mono">LOG {stamp(post.data.date)}</span>
+            <span class="title">{post.data.title}</span>
+          </a>
+        </li>
+      ))}
+      {posts.length === 0 && <p class="empty">No entries yet.</p>}
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: start;
+    padding: 1.5rem 0 3.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    font-size: 2.75rem;
+    margin: 0.35rem 0 0.4rem;
+    line-height: 1;
+  }
+  .role {
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+    margin: 0 0 1.25rem;
+  }
+  .bio {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--ink);
+    max-width: 46ch;
+    line-height: 1.65;
+    margin: 0 0 1.5rem;
+  }
+  .interests {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0 0 2rem;
+  }
+  .interests li {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--blueprint);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.6rem;
+  }
+  .cta {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .btn:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+  }
+  .btn.primary {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .btn.primary:hover {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--paper);
+  }
+  .portrait {
+    margin: 0;
+    width: 190px;
+  }
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    filter: grayscale(0.15);
+  }
+  .portrait figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-align: center;
+  }
+  .section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child {
+    border-bottom: none;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.25rem;
+  }
+  .section-head h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0;
+  }
+  .see-all {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .see-all:hover {
+    color: var(--signal);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.1rem;
+  }
+  .log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .entry {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .entry:hover {
+    background: var(--paper-raised);
+  }
+  .entry:hover .title {
+    color: var(--signal);
+  }
+  .date {
+    font-size: 0.72rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
+  .empty {
+    padding: 1rem 0.25rem;
+    color: var(--muted);
+    font-family: var(--font-sans);
+  }
+  @media (max-width: 700px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      width: 130px;
+    }
+  }
+</style>
