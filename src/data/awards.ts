@@ -44,6 +44,12 @@ export const awards: Award[] = [
   },
   {
     title: 'Top 90 Globally — Google Science Fair, 2015',
-    detail: 'Selected from worldwide entries for Magniwear, the Google Cardboard AR/VR microscope.',
+    detail:
+      'Named a Regional Finalist — one of 90 selected worldwide — for Magniwear, the Google Cardboard AR/VR microscope.',
+    image: '/images/site/google-science-fair-2015.jpg',
+    imageAlt:
+      'Google Science Fair 2015 certificate naming Chaitanya K.S a Regional Finalist',
+    imageFit: 'contain',
+    imageBackground: 'linear-gradient(140deg, #0463df 0%, #055cb1 55%, #0944a5 100%)',
   },
 ];
