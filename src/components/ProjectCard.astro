@@ -1,16 +1,20 @@
 ---
 import type { Project } from '../data/projects';
+import CardDialog from './CardDialog.astro';
+import { slugId } from '../lib/slug';
 
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
+const id = slugId('project', project.title);
 ---
 
-<article class="card">
+<article class="card" data-open={id}>
   {project.image ? (
     <div class="thumb">
       <img src={project.image} alt={project.imageAlt ?? ''} loading="lazy" />
+      <span class="expand mono" aria-hidden="true">EXPAND</span>
     </div>
   ) : (
     <div class="thumb placeholder" aria-hidden="true">
@@ -18,7 +22,7 @@ const { project } = Astro.props;
     </div>
   )}
   <div class="body">
-    <h3>{project.title}</h3>
+    <h3><button type="button" class="title" data-open={id}>{project.title}</button></h3>
     <p>{project.summary}</p>
     {project.links && project.links.length > 0 && (
       <ul class="links mono">
@@ -34,6 +38,16 @@ const { project } = Astro.props;
   </div>
 </article>
 
+<CardDialog
+  id={id}
+  title={project.title}
+  summary={project.summary}
+  body={project.body}
+  image={project.image}
+  imageAlt={project.imageAlt}
+  links={project.links}
+/>
+
 <style>
   .card {
     border: 1px solid var(--border);
@@ -41,8 +55,15 @@ const { project } = Astro.props;
     display: flex;
     flex-direction: column;
     height: 100%;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--signal);
   }
   .thumb {
+    position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
@@ -53,6 +74,23 @@ const { project } = Astro.props;
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+  .expand {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.4rem;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .card:hover .expand,
+  .card:focus-within .expand {
+    opacity: 1;
   }
   .thumb.placeholder {
     display: flex;
@@ -84,6 +122,19 @@ const { project } = Astro.props;
   h3 {
     margin: 0;
     font-size: 1.05rem;
+  }
+  /* the title is the keyboard-accessible trigger, styled as plain text */
+  .title {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .card:hover .title {
+    color: var(--signal);
   }
   p {
     margin: 0;

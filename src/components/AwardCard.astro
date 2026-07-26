@@ -1,13 +1,16 @@
 ---
 import type { Award } from '../data/awards';
+import CardDialog from './CardDialog.astro';
+import { slugId } from '../lib/slug';
 
 interface Props {
   award: Award;
 }
 const { award } = Astro.props;
+const id = slugId('award', award.title);
 ---
 
-<article class="card">
+<article class="card" data-open={id}>
   {award.image && (
     <div class="thumb" style={award.imageBackground ? `background: ${award.imageBackground};` : undefined}>
       <img
@@ -16,10 +19,11 @@ const { award } = Astro.props;
         loading="lazy"
         style={`object-fit: ${award.imageFit ?? 'cover'}; object-position: ${award.imagePosition ?? 'center'};`}
       />
+      <span class="expand mono" aria-hidden="true">EXPAND</span>
     </div>
   )}
   <div class="body">
-    <h3>{award.title}</h3>
+    <h3><button type="button" class="title" data-open={id}>{award.title}</button></h3>
     <p>{award.detail}</p>
     {award.links && award.links.length > 0 && (
       <ul class="links mono">
@@ -35,6 +39,20 @@ const { award } = Astro.props;
   </div>
 </article>
 
+<CardDialog
+  id={id}
+  title={award.title}
+  summary={award.detail}
+  body={award.body}
+  image={award.image}
+  imageAlt={award.imageAlt}
+  imageBackground={award.imageBackground}
+  figure={award.figure}
+  figureAlt={award.figureAlt}
+  figureCaption={award.figureCaption}
+  links={award.links}
+/>
+
 <style>
   .card {
     border: 1px solid var(--border);
@@ -42,8 +60,15 @@ const { award } = Astro.props;
     display: flex;
     flex-direction: column;
     height: 100%;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--signal);
   }
   .thumb {
+    position: relative;
     aspect-ratio: 5 / 4;
     overflow: hidden;
     border-bottom: 1px solid var(--border);
@@ -57,6 +82,23 @@ const { award } = Astro.props;
     height: 100%;
     display: block;
   }
+  .expand {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.4rem;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .card:hover .expand,
+  .card:focus-within .expand {
+    opacity: 1;
+  }
   .body {
     padding: 1.1rem 1.15rem 1.3rem;
     display: flex;
@@ -66,6 +108,18 @@ const { award } = Astro.props;
   h3 {
     margin: 0;
     font-size: 1.05rem;
+  }
+  .title {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .card:hover .title {
+    color: var(--signal);
   }
   p {
     margin: 0;

@@ -1,0 +1,259 @@
+---
+/**
+ * Expanded view for a project or award card.
+ *
+ * Built on the native <dialog> element opened with showModal(), so focus
+ * trapping, Escape-to-close and the backdrop come from the platform instead of
+ * being reimplemented. A closed dialog is display:none, so rendering one next to
+ * each card inside a grid costs no grid cell.
+ */
+interface Props {
+  id: string;
+  title: string;
+  summary?: string;
+  body?: string;
+  image?: string;
+  imageAlt?: string;
+  imageBackground?: string;
+  figure?: string;
+  figureAlt?: string;
+  figureCaption?: string;
+  links?: { label: string; url: string }[];
+}
+const {
+  id,
+  title,
+  summary,
+  body,
+  image,
+  imageAlt,
+  imageBackground,
+  figure,
+  figureAlt,
+  figureCaption,
+  links,
+} = Astro.props;
+
+const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) : [];
+---
+
+<dialog id={id} class="sheet" aria-labelledby={`${id}-title`}>
+  <form method="dialog" class="bar">
+    <span class="hint mono">Esc to close</span>
+    <button class="close mono" aria-label="Close expanded view">CLOSE &#215;</button>
+  </form>
+
+  <div class="scroll">
+    {image && (
+      <figure class="plate" style={imageBackground ? `background: ${imageBackground};` : undefined}>
+        <img src={image} alt={imageAlt ?? ''} loading="lazy" />
+      </figure>
+    )}
+
+    <h2 id={`${id}-title`}>{title}</h2>
+    {summary && <p class="lead">{summary}</p>}
+    {paragraphs.map((p) => <p class="prose">{p}</p>)}
+
+    {figure && (
+      <figure class="diagram">
+        <img src={figure} alt={figureAlt ?? ''} loading="lazy" />
+        {figureCaption && <figcaption class="mono">{figureCaption}</figcaption>}
+      </figure>
+    )}
+
+    {links && links.length > 0 && (
+      <ul class="links mono">
+        {links.map((link) => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} &#8599;</a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</dialog>
+
+<style>
+  .sheet {
+    width: min(920px, calc(100vw - 2.5rem));
+    max-height: 88vh;
+    padding: 0;
+    border: 1px solid var(--border);
+    background: var(--paper-raised);
+    color: var(--ink);
+    overflow: hidden;
+    display: none;
+  }
+  .sheet[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet::backdrop {
+    background: rgba(6, 9, 14, 0.72);
+    backdrop-filter: blur(3px);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.7rem 0.6rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+    flex-shrink: 0;
+  }
+  .hint {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .close {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    padding: 0.35rem 0.6rem;
+    cursor: pointer;
+  }
+  .close:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+  }
+
+  .scroll {
+    overflow-y: auto;
+    padding: 1.5rem 1.75rem 2rem;
+  }
+
+  /* the point of the expanded view: the whole image, uncropped */
+  .plate {
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 52vh;
+    overflow: hidden;
+  }
+  .plate img {
+    max-width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    display: block;
+  }
+
+  h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  .lead {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0 0 1.1rem;
+    max-width: 68ch;
+  }
+  .prose {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0 0 0.95rem;
+    max-width: 68ch;
+  }
+
+  .diagram {
+    margin: 1.5rem 0 0;
+  }
+  .diagram img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--border);
+  }
+  .diagram figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 80ch;
+  }
+
+  .links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .links a {
+    font-size: 0.75rem;
+    color: var(--blueprint);
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--signal);
+  }
+
+  @media (max-width: 560px) {
+    .scroll {
+      padding: 1.1rem 1.1rem 1.5rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  // One delegated listener for every card/dialog pair on the page.
+  if (!window.__cardDialogsWired) {
+    window.__cardDialogsWired = true;
+    let lastTrigger: HTMLElement | null = null;
+
+    const open = (id: string, trigger: HTMLElement | null) => {
+      const dialog = document.getElementById(id) as HTMLDialogElement | null;
+      if (!dialog?.showModal) return;
+      lastTrigger = trigger;
+      dialog.showModal();
+      // showModal does not lock the page behind it
+      document.documentElement.style.overflow = 'hidden';
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+
+      // clicking the backdrop closes; the dialog itself is the event target there
+      if (target instanceof HTMLDialogElement && target.open) {
+        target.close();
+        return;
+      }
+
+      // links inside a card keep working instead of expanding it
+      if (target.closest('a')) return;
+
+      const trigger = target.closest<HTMLElement>('[data-open]');
+      if (!trigger) return;
+      // don't re-trigger from inside an already-open dialog
+      if (trigger.closest('dialog')) return;
+      const id = trigger.dataset.open;
+      if (id) {
+        event.preventDefault();
+        open(id, trigger);
+      }
+    });
+
+    document.addEventListener('close', (event) => {
+      if (!(event.target instanceof HTMLDialogElement)) return;
+      document.documentElement.style.overflow = '';
+      lastTrigger?.focus?.();
+      lastTrigger = null;
+    }, true);
+  }
+</script>
