@@ -42,7 +42,7 @@ function stamp(d: Date) {
   }
   h1 {
     margin: 0.3rem 0 0.6rem;
-    font-size: 2rem;
+    font-size: var(--fs-page);
   }
   .lede {
     font-family: var(--font-sans);
@@ -71,7 +71,7 @@ function stamp(d: Date) {
     color: var(--signal);
   }
   .date {
-    font-size: 0.72rem;
+    font-size: var(--fs-label);
     color: var(--muted);
     letter-spacing: 0.04em;
     padding-top: 0.2rem;
@@ -80,18 +80,18 @@ function stamp(d: Date) {
     grid-column: 2;
     font-family: var(--font-sans);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: var(--fs-subhead);
   }
   .desc {
     grid-column: 2;
     font-family: var(--font-sans);
-    font-size: 0.88rem;
+    font-size: var(--fs-small);
     color: var(--muted);
     line-height: 1.5;
   }
   .tags {
     grid-column: 2;
-    font-size: 0.68rem;
+    font-size: var(--fs-label);
     letter-spacing: 0.06em;
     color: var(--blueprint);
     margin-top: 0.2rem;

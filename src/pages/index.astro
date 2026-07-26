@@ -104,20 +104,20 @@ function stamp(d: Date) {
     border-bottom: 1px solid var(--border);
   }
   h1 {
-    font-size: clamp(2.75rem, 6vw, 4rem);
+    font-size: var(--fs-display);
     margin: 0 0 0.5rem;
     line-height: 0.95;
     letter-spacing: -0.02em;
   }
   .role {
-    font-size: 0.85rem;
+    font-size: var(--fs-small);
     letter-spacing: 0.06em;
     color: var(--signal);
     margin: 0 0 1.25rem;
   }
   .bio {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: var(--fs-body);
     color: var(--ink);
     max-width: 62ch;
     line-height: 1.65;
@@ -132,7 +132,7 @@ function stamp(d: Date) {
     margin: 0 0 2rem;
   }
   .interests li {
-    font-size: 0.7rem;
+    font-size: var(--fs-label);
     letter-spacing: 0.04em;
     color: var(--blueprint);
     border: 1px solid var(--border);
@@ -144,7 +144,7 @@ function stamp(d: Date) {
   }
   .btn {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-ui);
     letter-spacing: 0.05em;
     text-decoration: none;
     padding: 0.6rem 1rem;
@@ -179,7 +179,7 @@ function stamp(d: Date) {
     margin-bottom: 1.25rem;
   }
   .section-head h2 {
-    font-size: 0.75rem;
+    font-size: var(--fs-ui);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -187,7 +187,7 @@ function stamp(d: Date) {
     margin: 0;
   }
   .see-all {
-    font-size: 0.7rem;
+    font-size: var(--fs-label);
     letter-spacing: 0.05em;
     color: var(--muted);
     text-decoration: none;
@@ -232,7 +232,7 @@ function stamp(d: Date) {
     color: var(--signal);
   }
   .date {
-    font-size: 0.72rem;
+    font-size: var(--fs-label);
     color: var(--muted);
     flex-shrink: 0;
   }

@@ -79,7 +79,7 @@ const id = slugId('project', project.title);
     position: absolute;
     right: 0.5rem;
     bottom: 0.5rem;
-    font-size: 0.58rem;
+    font-size: var(--fs-micro);
     letter-spacing: 0.14em;
     color: var(--ink);
     background: var(--paper);
@@ -106,7 +106,7 @@ const id = slugId('project', project.title);
     );
   }
   .thumb.placeholder span {
-    font-size: 0.6rem;
+    font-size: var(--fs-micro);
     letter-spacing: 0.08em;
     color: var(--muted);
     background: var(--paper);
@@ -121,7 +121,7 @@ const id = slugId('project', project.title);
   }
   h3 {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: var(--fs-subhead);
   }
   /* the title is the keyboard-accessible trigger, styled as plain text */
   .title {
@@ -139,7 +139,7 @@ const id = slugId('project', project.title);
   p {
     margin: 0;
     font-family: var(--font-sans);
-    font-size: 0.88rem;
+    font-size: var(--fs-small);
     line-height: 1.55;
     color: var(--muted);
   }
@@ -153,7 +153,7 @@ const id = slugId('project', project.title);
     gap: 0.35rem;
   }
   .links a {
-    font-size: 0.72rem;
+    font-size: var(--fs-label);
     letter-spacing: 0.02em;
     color: var(--blueprint);
     text-decoration: none;

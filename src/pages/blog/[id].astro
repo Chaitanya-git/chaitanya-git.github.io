@@ -45,7 +45,7 @@ function stamp(d: Date) {
     padding-bottom: 1.75rem;
   }
   .back {
-    font-size: 0.72rem;
+    font-size: var(--fs-label);
     letter-spacing: 0.06em;
     color: var(--muted);
     text-decoration: none;
@@ -54,13 +54,13 @@ function stamp(d: Date) {
     color: var(--signal);
   }
   .date {
-    font-size: 0.72rem;
+    font-size: var(--fs-label);
     color: var(--muted);
     margin: 1rem 0 0.4rem;
   }
   h1 {
     margin: 0 0 0.75rem;
-    font-size: 1.9rem;
+    font-size: var(--fs-page);
     line-height: 1.2;
   }
   .desc {
@@ -76,7 +76,7 @@ function stamp(d: Date) {
     margin: 1rem 0 0;
   }
   .tags li {
-    font-size: 0.68rem;
+    font-size: var(--fs-label);
     letter-spacing: 0.06em;
     color: var(--blueprint);
     border: 1px solid var(--border);
@@ -84,11 +84,11 @@ function stamp(d: Date) {
   }
   .prose :global(h2) {
     margin-top: 2.5rem;
-    font-size: 1.35rem;
+    font-size: var(--fs-head);
   }
   .prose :global(h3) {
     margin-top: 2rem;
-    font-size: 1.1rem;
+    font-size: var(--fs-subhead);
   }
   .prose :global(img) {
     border: 1px solid var(--border);

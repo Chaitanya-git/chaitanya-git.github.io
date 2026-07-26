@@ -104,7 +104,7 @@ const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
     flex-shrink: 0;
   }
   .hint {
-    font-size: 0.62rem;
+    font-size: var(--fs-micro);
     letter-spacing: 0.12em;
     color: var(--muted);
   }
@@ -112,7 +112,7 @@ const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
     background: transparent;
     border: 1px solid var(--border);
     color: var(--ink);
-    font-size: 0.66rem;
+    font-size: var(--fs-label);
     letter-spacing: 0.12em;
     padding: 0.35rem 0.6rem;
     cursor: pointer;
@@ -146,12 +146,12 @@ const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
 
   h2 {
     margin: 0 0 0.6rem;
-    font-size: 1.5rem;
+    font-size: var(--fs-head);
     line-height: 1.2;
   }
   .lead {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: var(--fs-body);
     line-height: 1.6;
     color: var(--ink);
     margin: 0 0 1.1rem;
@@ -159,7 +159,7 @@ const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
   }
   .prose {
     font-family: var(--font-sans);
-    font-size: 0.92rem;
+    font-size: var(--fs-small);
     line-height: 1.7;
     color: var(--muted);
     margin: 0 0 0.95rem;
@@ -176,7 +176,7 @@ const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
   }
   .diagram figcaption {
     margin-top: 0.5rem;
-    font-size: 0.64rem;
+    font-size: var(--fs-micro);
     letter-spacing: 0.05em;
     line-height: 1.5;
     color: var(--muted);
@@ -193,7 +193,7 @@ const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
     border-top: 1px solid var(--border);
   }
   .links a {
-    font-size: 0.75rem;
+    font-size: var(--fs-ui);
     color: var(--blueprint);
     text-decoration: none;
   }
@@ -206,7 +206,7 @@ const paragraphs = body ? body.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
       padding: 1.1rem 1.1rem 1.5rem;
     }
     h2 {
-      font-size: 1.25rem;
+      font-size: var(--fs-subhead);
     }
   }
 </style>

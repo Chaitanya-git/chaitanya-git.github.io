@@ -23,6 +23,32 @@
   --font-serif: 'IBM Plex Serif', Georgia, serif;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
 
+  /*
+   * Type scale. Every font-size on the site resolves to one of these nine
+   * steps — anything in between reads as inconsistency rather than hierarchy.
+   * Anchored at --fs-body (17px) for reading comfort; ~1.125 steps through the
+   * label sizes, ~1.2 through the headings.
+   *
+   * 0 micro    figure tags, captions, footer labels
+   * 1 label    mono metadata: tags, dates, orgs
+   * 2 ui       nav, buttons, eyebrows, section heads
+   * 3 small    card summaries, secondary prose
+   * 4 body     reading size, lead paragraphs, entry titles
+   * 5 subhead  card titles, h3 in prose
+   * 6 head     dialog titles, h2 in prose
+   * 7 page     page titles
+   * 8 display  the hero, and the 404
+   */
+  --fs-micro: 0.64rem;
+  --fs-label: 0.72rem;
+  --fs-ui: 0.8rem;
+  --fs-small: 0.9rem;
+  --fs-body: 1.0625rem;
+  --fs-subhead: 1.25rem;
+  --fs-head: 1.5rem;
+  --fs-page: 2rem;
+  --fs-display: clamp(2.75rem, 6vw, 4rem);
+
   color-scheme: light;
 }
 
@@ -68,7 +94,7 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
+  font-size: var(--fs-body);
   line-height: 1.65;
   background-color: var(--paper);
   background-image:
@@ -129,7 +155,7 @@ pre {
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-ui);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -156,7 +182,7 @@ table {
   border-collapse: collapse;
   width: 100%;
   margin: 1.5rem 0;
-  font-size: 0.95rem;
+  font-size: var(--fs-small);
 }
 
 th, td {
@@ -167,7 +193,7 @@ th, td {
 
 th {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-ui);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
