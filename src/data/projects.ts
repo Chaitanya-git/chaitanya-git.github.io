@@ -27,7 +27,11 @@ export const projects: Project[] = [
         url: 'https://www.instagram.com/p/B00gfpIBI9B/?igsh=MXEwaXo1MDVlZ3Nsag==c',
       },
     ],
-    body: `Solo is a UGV built by Project Manas for the annual Intelligent Ground Vehicle Competition (IGVC) held at Oakland University, Michigan. Solo helped Project Manas win the IGVC in 2019 and bag many other awards as well. I had loads of fun working on Solo at Project Manas.`,
+    body: `Solo is an autonomous unmanned ground vehicle built by Project Manas, the student robotics team at Manipal, for the Intelligent Ground Vehicle Competition — an annual event at Oakland University, Michigan, where teams put fully autonomous vehicles through an outdoor obstacle course: lane following, obstacle avoidance and waypoint navigation, with no driver and no remote control.
+
+My work was on perception and navigation: turning raw camera and LiDAR output into a usable picture of the course, and that picture into a route the vehicle could actually take.
+
+Project Manas took first place with Solo at IGVC 2019, along with several other awards that year.`,
   },
   {
     title: 'SAMIS',
@@ -56,7 +60,7 @@ It is particularly challenging to do on a regular, unmodified smartphone camera 
 
 SAMIS can potentially be used to help nurses make the process of finding veins for administering intravenous injections less error-prone. This is useful for individuals whose veins are hard to find using conventional methods, and it is potentially useful for diagnosing conditions like varicose veins. Systems like SAMIS, developed on off-the-shelf, easily accessible hardware, can bring down the cost of medical diagnostics and give doctors and clinics in less affluent regions access to useful tools.
 
-SAMIS was conceptualized and developed by me and my friend Geeve George. It helped us win the Second Place Grand Award in Biomedical Engineering at the Intel International Science and Engineering Fair (ISEF) 2017 in Los Angeles, California, and the Grand Award at the IRIS 2016 science fair in Pune.`,
+Geeve George and I built SAMIS together. It won the Grand Award at IRIS 2016 in Pune, and the following year the Second Place Grand Award in Biomedical Engineering at the Intel International Science and Engineering Fair (ISEF) in Los Angeles.`,
   },
   {
     title: 'Magniwear',
@@ -187,6 +191,6 @@ The bot could be controlled wirelessly using a smartphone connected over Bluetoo
     imageAlt: 'Digital clinometer device',
     body: `A clinometer is a device that uses the principles of trigonometry to measure the height of buildings and other tall objects without having to climb them. The one I built uses a Raspberry Pi as the compute unit, an ultrasonic sensor to measure the distance to the object, and an MPU-6050 accelerometer and gyroscope breakout board to measure the angle of inclination to its top. The Pi then uses that to compute the height.
 
-This was the very first project I ever worked on, in the 10th grade. It showed me how much fun learning could be.`,
+This was the first thing I ever built, back in the 10th grade. It set off everything that followed — an appetite for building things, and for learning whatever each build turns out to demand.`,
   },
 ];
