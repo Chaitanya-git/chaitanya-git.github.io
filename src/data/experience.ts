@@ -10,7 +10,7 @@ export const experience: Role[] = [
   {
     range: '2021 — present',
     org: 'Microsoft',
-    title: 'Software Engineer II, AI Platform & Distributed Systems',
+    title: 'Software Engineer II, Microsoft Planner, building Agents, Evals and Harnesses',
     detail:
       "Core contributor to Team Copilot's multi-agent orchestration engine — task decomposition, agent tooling, enterprise grounding, and LLM-judge eval frameworks across Microsoft 365.",
     links: [
@@ -33,7 +33,7 @@ export const experience: Role[] = [
     org: 'Crescer AI',
     title: 'AI Engineer',
     detail:
-      'Owned three production ML systems end-to-end at an early-stage startup: solar performance-loss prediction, bathymetric LiDAR segmentation, and Siamese-network video auto-labeling.',
+      'Built and deployed production ML systems across three domains in a fast-moving startup, each owned end-to-end from data to deployment: performance-loss prediction for solar plants (time-series), bathymetric LiDAR segmentation with an active-learning MLOps loop, and video auto-labeling with Siamese networks. The solar system unlocked 1–3% additional power output through optimised maintenance scheduling, and the labeling tool cut annotation costs by over 80%. Also co-authored grant-winning proposals for Indian government AI programs.',
     links: [{ label: 'crescer.ai', url: 'https://www.crescer.ai/' }],
   },
   {

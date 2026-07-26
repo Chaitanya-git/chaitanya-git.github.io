@@ -37,4 +37,13 @@ export const awards: Award[] = [
     title: '5× hackathon winner',
     detail: 'Microsoft internal hackathon wins, with multiple ideas adopted into the product roadmap.',
   },
+  {
+    title: '1st Place — Intelligent Ground Vehicle Challenge, 2019',
+    detail:
+      'IGVC at Oakland University, Michigan, with Project Manas — the team behind Solo, the autonomous ground vehicle.',
+  },
+  {
+    title: 'Top 90 Globally — Google Science Fair, 2015',
+    detail: 'Selected from worldwide entries for Magniwear, the Google Cardboard AR/VR microscope.',
+  },
 ];
